@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TO DO LIST</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> <!-- IMPORTANT -->
+</head>
+<body>
+    <div class="container">
+        <form id="taskForm">
+            <h2>TO DO LIST</h2>
+            <label for="title">Title</label>
+            <input type="text" name="title" id="title"><br>
+
+            <label for="message">Description</label>
+            <textarea name="message" id="message"></textarea><br>
+
+            <label for="duedate">Due Date</label>
+            <input type="datetime-local" name="due_date" id="due_date" step="1"><br>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+<script>
+$("#taskForm").on("submit", function(e) {
+    e.preventDefault();  // STOP page refresh ✅
+
+    $.ajax({
+        type: "POST",
+        url: "http://localhost:8000/add-task",
+        dataType: "json",
+        contentType: "application/json",
+        data: JSON.stringify({
+            title: $("#title").val(),
+            message: $("#message").val(),
+            due_date: $("#due_date").val()
+        }),
+        success: function(data) {
+            console.log("Response:", data);
+            alert("Task Added Successfully!");
+        },
+        error: function(xhr) {
+            console.log("Error:", xhr);
+            alert("Failed to add task");
+        }
+    });
+});
+</script>
+</body>
+</html>
